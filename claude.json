@@ -1,0 +1,146 @@
+
+
+{
+  "numStartups": 3,
+  "installMethod": "unknown",
+  "autoUpdates": true,
+  "tipsHistory": {
+    "ide-hotkey": 1,
+    "new-user-warmup": 1,
+    "memory-command": 1,
+    "theme-command": 1,
+    "status-line": 1,
+    "prompt-queue": 1,
+    "enter-to-steer-in-relatime": 1,
+    "todo-list": 2
+  },
+  "firstStartTime": "2025-08-15T15:36:05.078Z",
+  "userID": "5164b714190ca2b443947109074333b3864859c1d7208fca34d67095224dd7ba",
+  "projects": {
+    "/Users/shradharao": {
+      "allowedTools": [],
+      "history": [
+        {
+          "display": "how do i restart?",
+          "pastedContents": {}
+        },
+        {
+          "display": "here's a token does it work? EAATQrVqoqX0BPLgYi44sYSC7NENbLvOlY1wG9vxMTDZAfhjnLrW9ZBCygZB7UjHwsM2wwrmd7SZCyI7MaGU334CBqnOfS7EOC5CEFX2qsm6l6wmaAuKLDIQ2cf0tEKVJgVoAPVQ4LnzcnEO9HPU8kQ0H5ZA0ABuIQf8AoMGtoprzvTOsR9lP0OnXv5evJ9hvVUep98EJIsDjejgTCh82gZCo9MP15aRppJY3rYropbdV0efVA0gQmEBx4Ipx17PpecacIovOAhI0cf8DBTAc3ttQZDZD",
+          "pastedContents": {}
+        },
+        {
+          "display": "is there a way to give you admin access to get this token yourself? I am the admin on my fb ads account. or can i log in somewhere and then you can get the token yourself? its very hard to find the token with those permissions",
+          "pastedContents": {}
+        },
+        {
+          "display": "fb ad account id: 1691979671456185",
+          "pastedContents": {}
+        },
+        {
+          "display": "pls open the confirg",
+          "pastedContents": {}
+        },
+        {
+          "display": "amazing so how do i hook up my fb ad account?",
+          "pastedContents": {}
+        },
+        {
+          "display": "claude mcp add-json \"meta-ads-remote\" '{\"url\":\"https://mcp.pipeboard.co/meta-ads-mcp\"}'",
+          "pastedContents": {}
+        },
+        {
+          "display": "auth",
+          "pastedContents": {}
+        }
+      ],
+      "mcpContextUris": [],
+      "mcpServers": {
+        "meta-ads-remote": {
+          "type": "sse",
+          "url": "https://mcp.pipeboard.co/meta-ads-mcp",
+          "env": {
+            "FB_ACCESS_TOKEN": "EAALX8QpyRbMBPOOrqN3mcTP3p5RZBGSBVkZA62EBc8HZA9IP2mxd9zzHHU6qqHX6l8FBtXsLo4F3mnhY8i1wt7aICrKuUxSIxEMcS2ZCKFQHsJJbWC484o5xe6VtJdKl656MnZBDyNa5pZChBJNhNqaErQH3ZA4pvA3a6pOsrei3K5ywJPpGfEnh4Vb8FUgvWv1BwPz9KiMpGaCvAtAt1Tc0MTG",
+            "FB_AD_ACCOUNT_ID": "act_1691979671456185"
+          }
+        }
+      },
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 1,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "lastCost": 4.7287226,
+      "lastAPIDuration": 430572,
+      "lastDuration": 337294978,
+      "lastLinesAdded": 7,
+      "lastLinesRemoved": 3,
+      "lastTotalInputTokens": 22394,
+      "lastTotalOutputTokens": 5627,
+      "lastTotalCacheCreationInputTokens": 146488,
+      "lastTotalCacheReadInputTokens": 1042750,
+      "lastTotalWebSearchRequests": 1,
+      "lastSessionId": "02cbbea8-d9ad-4303-8d41-88c320125509"
+    },
+    "/Users/shradharao/Documents/fb-MCP": {
+      "allowedTools": [],
+      "history": [
+        {
+          "display": "do we have the permissions we need to run fb ads?",
+          "pastedContents": {}
+        },
+        {
+          "display": "please can you migrate that file here in this place?",
+          "pastedContents": {}
+        },
+        {
+          "display": "hi are we all logged into the fb mcp?",
+          "pastedContents": {}
+        }
+      ],
+      "mcpContextUris": [],
+      "mcpServers": {
+        "meta-ads-remote": {
+          "type": "sse",
+          "url": "https://mcp.pipeboard.co/meta-ads-mcp",
+          "env": {
+            "FB_ACCESS_TOKEN": "EAALX8QpyRbMBPOOrqN3mcTP3p5RZBGSBVkZA62EBc8HZA9IP2mxd9zzHHU6qqHX6l8FBtXsLo4F3mnhY8i1wt7aICrKuUxSIxEMcS2ZCKFQHsJJbWC484o5xe6VtJdKl656MnZBDyNa5pZChBJNhNqaErQH3ZA4pvA3a6pOsrei3K5ywJPpGfEnh4Vb8FUgvWv1BwPz9KiMpGaCvAtAt1Tc0MTG",
+            "FB_AD_ACCOUNT_ID": "act_1691979671456185"
+          }
+        }
+      },
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 2,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "lastTotalWebSearchRequests": 0
+    }
+  },
+  "oauthAccount": {
+    "accountUuid": "28a83b9e-fd15-490a-a56d-9b8d1f31a68c",
+    "emailAddress": "shradhamrao@gmail.com",
+    "organizationUuid": "311c4015-ef18-4808-9d87-0865a96d492d",
+    "organizationRole": "admin",
+    "workspaceRole": null,
+    "organizationName": "Djangolin"
+  },
+  "claudeCodeFirstTokenDate": "2025-08-15T15:40:20.034612Z",
+  "shiftEnterKeyBindingInstalled": true,
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "1.0.81",
+  "subscriptionNoticeCount": 0,
+  "hasAvailableSubscription": false,
+  "hasIdeOnboardingBeenShown": {
+    "vscode": true
+  },
+  "fallbackAvailableWarningThreshold": 0.2,
+  "s1mAccessCache": {
+    "311c4015-ef18-4808-9d87-0865a96d492d": {
+      "hasAccess": false,
+      "timestamp": 1755609469325
+    }
+  },
+  "isQualifiedForDataSharing": false
+}

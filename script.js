@@ -451,11 +451,17 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.textContent = 'Joining...';
 
         try {
-            const response = await fetch('/api/waitlist', {
+            // Use absolute URL in production, relative in development
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? '/api/waitlist' 
+                : `${window.location.origin}/api/waitlist`;
+                
+            const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
+                credentials: 'same-origin',
                 body: JSON.stringify({ email })
             });
 
@@ -512,4 +518,184 @@ document.addEventListener('DOMContentLoaded', function() {
             hideMessage();
         }
     });
+
+    // KidsWithBox Component - Simple parallax effect
+    const kidswithbox = document.querySelector('.kidswithbox');
+    const finaleBackground = document.querySelector('.finale-background');
+    const finaleKits = document.querySelector('.finale-kits');
+    const finaleLabel = document.querySelector('.finale-label');
+    const finaleTitle = document.querySelector('.finale-title');
+
+    if (kidswithbox) {
+        // Simple entrance animation when we reach the end of features section
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '.features-section',
+                start: 'bottom center',
+                toggleActions: 'play none none reverse'
+            }
+        })
+        .to(kidswithbox, {
+            zIndex: 1,
+            duration: 0,
+        })
+        .to(finaleBackground, {
+            opacity: 1,
+            scale: 1,
+            duration: 1.5,
+            ease: 'power2.out'
+        }, 0)
+        .to(finaleLabel, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out'
+        }, 0.2)
+        .to(finaleTitle, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out'
+        }, 0.4)
+        .to(finaleKits, {
+            opacity: 1,
+            scale: 1,
+            duration: 1.2,
+            ease: 'power2.out'
+        }, 0.6);
+    }
+
+    // Footer Email Form Handling
+    const footerForm = document.getElementById('footerWaitlistForm');
+    const footerEmailInput = document.getElementById('footerEmail');
+    const footerSubmitBtn = document.getElementById('footerSubmitBtn');
+    const footerMessage = document.getElementById('footerMessage');
+    
+    function showFooterMessage(text, type) {
+        footerMessage.textContent = text;
+        footerMessage.className = `footer-message ${type}`;
+        footerMessage.style.display = 'block';
+    }
+
+    function hideFooterMessage() {
+        footerMessage.style.display = 'none';
+    }
+
+    if (footerForm) {
+        footerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideFooterMessage();
+
+            const email = footerEmailInput.value.trim();
+            
+            if (!email) {
+                showFooterMessage('Please enter your email address', 'error');
+                return;
+            }
+
+            footerSubmitBtn.disabled = true;
+            footerSubmitBtn.innerHTML = '<span class="footer-arrow">⏳</span>';
+
+            try {
+                const apiUrl = window.location.hostname === 'localhost' 
+                    ? '/api/waitlist' 
+                    : `${window.location.origin}/api/waitlist`;
+                    
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Success animation
+                    gsap.to(footerSubmitBtn, {
+                        scale: 1.1,
+                        duration: 0.2,
+                        ease: 'power2.out',
+                        yoyo: true,
+                        repeat: 1
+                    });
+                    
+                    showFooterMessage(data.message, 'success');
+                    footerEmailInput.value = '';
+                } else {
+                    showFooterMessage(data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showFooterMessage('Something went wrong. Please try again.', 'error');
+            } finally {
+                footerSubmitBtn.disabled = false;
+                footerSubmitBtn.innerHTML = '<span class="footer-arrow">→</span>';
+            }
+        });
+
+        footerEmailInput.addEventListener('input', function() {
+            if (footerMessage.style.display === 'block') {
+                hideFooterMessage();
+            }
+        });
+    }
+
+    // Footer Scramble Text Effect
+    function scrambleText(element, finalText, duration = 2) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let iteration = 0;
+        const speed = duration * 1000 / (finalText.length * 3);
+        
+        const interval = setInterval(() => {
+            element.textContent = finalText
+                .split('')
+                .map((letter, index) => {
+                    if (index < iteration) {
+                        return finalText[index];
+                    }
+                    if (letter === ' ') return ' ';
+                    return chars[Math.floor(Math.random() * chars.length)];
+                })
+                .join('');
+                
+            if (iteration >= finalText.length) {
+                clearInterval(interval);
+                element.textContent = finalText;
+            }
+            
+            iteration += 1/3;
+        }, speed);
+    }
+
+    // Trigger scramble effects when footer comes into view
+    const footerTextElements = document.querySelectorAll('.footer-scramble-text, .footer-subtext');
+    
+    if (footerTextElements.length > 0) {
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '.footer',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        })
+        .call(() => {
+            // Scramble main text first
+            const mainText = document.querySelector('.footer-scramble-text');
+            if (mainText) {
+                scrambleText(mainText, mainText.dataset.text, 1.5);
+            }
+        })
+        .call(() => {
+            // Scramble subtexts with delay
+            const subtexts = document.querySelectorAll('.footer-subtext');
+            subtexts.forEach((subtext, index) => {
+                setTimeout(() => {
+                    scrambleText(subtext, subtext.dataset.text, 1);
+                }, index * 300);
+            });
+        }, null, 0.5);
+    }
 });

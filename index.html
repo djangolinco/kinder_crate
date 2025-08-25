@@ -4,6 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kinder Crate - Where childhood's natural rhythms come alive</title>
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon_io (2)/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon_io (2)/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon_io (2)/favicon-16x16.png">
+    <link rel="manifest" href="images/favicon_io (2)/site.webmanifest">
+    <link rel="shortcut icon" href="images/favicon_io (2)/favicon.ico">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kindercrate.co.uk/">
+    <meta property="og:title" content="Kinder Crate - Waldorf-Inspired Seasonal Play Kits">
+    <meta property="og:description" content="Natural materials, ancient folklore, and seasonal rhythms. Join the waitlist for thoughtfully curated play kits that honor your child's development.">
+    <meta property="og:image" content="https://kindercrate.co.uk/images/kindercrate-OG-image.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kindercrate.co.uk/">
+    <meta property="twitter:title" content="Kinder Crate - Waldorf-Inspired Seasonal Play Kits">
+    <meta property="twitter:description" content="Natural materials, ancient folklore, and seasonal rhythms. Join the waitlist for thoughtfully curated play kits.">
+    <meta property="twitter:image" content="https://kindercrate.co.uk/images/kindercrate-OG-image.png">
+    
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,13 +62,14 @@
                 </div>
             </div>
             
-            <div class="scroll-indicator">
-                <span>Discover more</span>
-                <div class="scroll-arrow">↓</div>
-            </div>
-            
-            <div class="privacy-link">
-                <a href="/privacy" target="_blank">Privacy Policy</a>
+            <div class="bottom-row">
+                <div class="privacy-link">
+                    <a href="/privacy" target="_blank">Privacy Policy</a>
+                </div>
+                
+                <div class="scroll-indicator">
+                    <div class="scroll-arrow">↓</div>
+                </div>
             </div>
         </div>
     </section>
@@ -109,10 +132,54 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- KidsWithBox Component - fixed parallax element like hero -->
+    <div class="kidswithbox">
+        <div class="finale-background-wrapper">
+            <img src="images/bg.png" alt="Kinder Crate Background" class="finale-background">
+            <div class="finale-overlay"></div>
+            
+            <!-- Kids image inside the background wrapper -->
+            <img src="images/kids.png" alt="Children with Kinder Crate boxes" class="finale-kits">
+            
+            <!-- Text Content Layer overlapping kids -->
+            <div class="finale-content">
+                <div class="finale-text">
+                    <span class="finale-label">The Magic Makers</span>
+                    <h2 class="finale-title">Play Reimagined</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer slides over KidsWithBox like About section slides over Hero -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Kinder Crate. Nurturing natural development through seasonal play.</p>
+        <div class="footer-content">
+            <div class="footer-top">
+                <span class="footer-label">SEASONAL WALDORF PLAY KITS</span>
+                <div class="footer-email-form">
+                    <form id="footerWaitlistForm" action="/api/waitlist" method="POST">
+                        <div class="footer-input-wrapper">
+                            <input type="email" id="footerEmail" name="email" placeholder="Email address" required>
+                            <button type="submit" id="footerSubmitBtn">
+                                <span class="footer-arrow">→</span>
+                            </button>
+                        </div>
+                    </form>
+                    <div id="footerMessage" class="footer-message"></div>
+                </div>
+            </div>
+            
+            <div class="footer-main">
+                <div class="footer-text-container">
+                    <h2 class="footer-scramble-text" data-text="Natural Wonder">Natural Wonder</h2>
+                    <h3 class="footer-subtext" data-text="Seasonal Rhythms">Seasonal Rhythms</h3>
+                    <h3 class="footer-subtext" data-text="Waldorf Magic">Waldorf Magic</h3>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>&copy; 2025 KINDER CRATE. CRAFTED IN NATURE.</span>
+            </div>
         </div>
     </footer>
 
